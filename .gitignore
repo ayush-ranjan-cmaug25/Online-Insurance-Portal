@@ -1,0 +1,38 @@
+# IDEs and Editors
+.vscode/
+.idea/
+.settings/
+.classpath
+.project
+.factorypath
+*.iml
+*.swp
+*.swo
+
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# Node / Frontend
+node_modules/
+build/
+dist/
+npm-debug.log
+yarn-error.log
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Misc
+*.tmp
+*.bak

@@ -1,0 +1,104 @@
+QuickInsure API Guide
+=====================
+
+Base URL: http://localhost:8080/api
+
+Authentication
+--------------
+1. Register User
+   POST /auth/register
+   Body:
+   {
+     "username": "john_doe",
+     "email": "john@example.com",
+     "password": "password123",
+     "fullName": "John Doe",
+     "role": "customer" // or "admin"
+   }
+
+2. Login User
+   POST /auth/login
+   Body:
+   {
+     "username": "john_doe",
+     "password": "password123"
+   }
+   Response:
+   {
+     "token": "eyJhbGciOiJIUzI1NiJ9...",
+     "type": "Bearer",
+     "id": 1,
+     "username": "john_doe",
+     "email": "john@example.com",
+     "role": "ROLE_CUSTOMER"
+   }
+
+Policies
+--------
+1. Get All Policies (Public/Authenticated)
+   GET /policies
+   Headers: Authorization: Bearer <token>
+
+2. Get Policy by ID
+   GET /policies/{id}
+   Headers: Authorization: Bearer <token>
+
+3. Create Policy (Admin Only)
+   POST /policies
+   Headers: Authorization: Bearer <token>
+   Body:
+   {
+     "policyName": "New Policy",
+     "category": { "categoryId": 1 },
+     "premiumAmount": 500.00,
+     "coverageAmount": 100000.00,
+     "description": "Description"
+   }
+
+4. Update Policy (Admin Only)
+   PUT /policies/{id}
+   Headers: Authorization: Bearer <token>
+   Body: { ... }
+
+5. Delete Policy (Admin Only)
+   DELETE /policies/{id}
+   Headers: Authorization: Bearer <token>
+
+User Policies (Purchases)
+-------------------------
+1. Get My Policies (Customer Only)
+   GET /my-policies
+   Headers: Authorization: Bearer <token>
+
+2. Purchase Policy (Customer Only)
+   POST /my-policies/purchase
+   Headers: Authorization: Bearer <token>
+   Body:
+   {
+     "policyId": 1
+   }
+
+Payments
+--------
+1. Process Payment (Dummy)
+   POST /payment/process
+   Body:
+   {
+     "amount": 500.00
+   }
+   Response:
+   {
+     "status": "SUCCESS",
+     "transactionId": "TXN...",
+     "message": "Payment processed successfully."
+   }
+
+Testing
+-------
+1. Import the project into Spring Tool Suite 4.
+2. Run `QuickInsureApplication.java` as a Spring Boot App.
+3. Ensure MySQL is running and `quick_insure_db` is created (schema.sql will handle tables and data).
+4. Start the React Frontend:
+   cd frontend
+   npm run dev
+5. Access the app at http://localhost:5173
