@@ -20,7 +20,7 @@ public class JwtUtils {
     @Value("${app.jwt.secret}")
     private String jwtSecret;
 
-    private int jwtExpirationMs = 86400000; // 24 hours
+    private int jwtExpirationMs = 3600000; // 1 hour
 
     public String generateJwtToken(Authentication authentication) {
 
